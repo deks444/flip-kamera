@@ -1,0 +1,136 @@
+.container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  background-color: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.camera-container,
+.preview-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.webcam-view,
+.captured-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* Ensures the aspect ratio is maintained inside the container */
+  background: black;
+}
+
+/* For mobile mainly, but works on desktop to fill screen */
+@media (max-width: 768px) {
+
+  .webcam-view,
+  .captured-image {
+    object-fit: cover;
+  }
+}
+
+.overlay-controls {
+  position: absolute;
+  bottom: 40px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+  z-index: 10;
+}
+
+.controls {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  gap: 20px;
+  z-index: 10;
+}
+
+.capture-btn {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  border: 4px solid white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.capture-btn:active {
+  transform: scale(0.95);
+}
+
+.capture-inner {
+  width: 60px;
+  height: 60px;
+  background-color: white;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.capture-btn:hover .capture-inner {
+  background-color: #f0f0f0;
+}
+
+.icon-btn {
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.icon-btn:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.btn-primary {
+  background-color: white;
+  color: black;
+}
+
+.btn-secondary {
+  background-color: rgba(60, 60, 60, 0.8);
+  color: white;
+}
+
+.spacer {
+  width: 48px;
+  /* Same as icon btn to balance center */
+}
